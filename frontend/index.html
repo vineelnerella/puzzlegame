@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luminescent Monolith | The Ultimate Sudoku Challenge</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">LUMINESCENT MONOLITH</a>
+        <div class="nav-links" id="auth-links">
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="auth.html" class="btn btn-secondary">Login</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section style="text-align: center; padding-top: 5rem;">
+            <h1 style="font-size: 4rem; margin-bottom: 0;">STRIKE THE <span class="gradient-text">CORE.</span></h1>
+            <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 3rem;">A high-stakes cryptographic sudoku engine powered by Spring Boot.</p>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="game.html" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">PLAY NOW</a>
+                <a href="leaderboard.html" class="btn btn-secondary" style="padding: 1rem 3rem; font-size: 1.1rem;">VIEW RANKINGS</a>
+            </div>
+        </section>
+
+        <section style="margin-top: 8rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+            <div class="glass" style="padding: 2rem;">
+                <h3 style="color: var(--accent-color);">DYNAMIC ENGINE</h3>
+                <p style="color: var(--text-secondary);">Real-time puzzle generation with verified cryptographic solutions.</p>
+            </div>
+            <div class="glass" style="padding: 2rem;">
+                <h3 style="color: var(--accent-color);">GLOBAL RANKING</h3>
+                <p style="color: var(--text-secondary);">Compete against players worldwide and climb the leaderboard.</p>
+            </div>
+            <div class="glass" style="padding: 2rem;">
+                <h3 style="color: var(--accent-color);">SECURE PROFILES</h3>
+                <p style="color: var(--text-secondary);">Persistent progress tracking with JWT authentication.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

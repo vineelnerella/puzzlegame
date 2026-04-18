@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DASHBOARD | Luminescent Monolith</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">LUMINESCENT MONOLITH</a>
+        <div class="nav-links" id="auth-links">
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="#" onclick="api.logout()">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header style="margin-bottom: 3rem;">
+            <h1>WELCOME BACK, <span id="user-name" class="gradient-text">PLAYER</span></h1>
+            <p style="color: var(--text-secondary);">Your monolithic performance metrics.</p>
+        </header>
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+            <div class="glass" style="padding: 2.5rem; text-align: center;">
+                <p style="color: var(--text-secondary); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">Total Score</p>
+                <h2 style="font-size: 3.5rem; margin: 1rem 0;" id="total-score">0</h2>
+                <div style="height: 4px; background: var(--accent-color); width: 50px; margin: 0 auto; border-radius: 2px;"></div>
+            </div>
+
+            <div class="glass" style="padding: 2.5rem;">
+                <h3 style="margin-bottom: 1.5rem;">MISSION CENTER</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">Select your difficulty decrypting the next sequence.</p>
+                
+                <div style="display: grid; gap: 1rem;">
+                    <a href="game.html?difficulty=easy" class="btn btn-secondary" style="text-align: left;">LEVEL 01: EASY</a>
+                    <a href="game.html?difficulty=medium" class="btn btn-secondary" style="text-align: left;">LEVEL 02: MEDIUM</a>
+                    <a href="game.html?difficulty=hard" class="btn btn-secondary" style="text-align: left;">LEVEL 03: HARD</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        async function loadProfile() {
+            const res = await api.request('/user/profile');
+            const data = await res.json();
+            if (res.ok) {
+                document.getElementById('user-name').textContent = data.name.toUpperCase();
+                document.getElementById('total-score').textContent = data.totalScore;
+            }
+        }
+        loadProfile();
+    </script>
+</body>
+</html>
